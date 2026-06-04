@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0d0d0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FS LaLa POS">
+<title>🐔 Food Station By LaLa — POS</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0d0d0d;--bg2:#161616;--bg3:#1e1e1e;--bg4:#252525;
+  --fire:#ff4d00;--fire2:#ff7c3a;--gold:#ffd166;
+  --green:#00c97a;--red:#ff4466;--blue:#4da6ff;--purple:#a78bfa;
+  --text:#f5f5f5;--text2:#a0a0a0;--text3:#606060;
+  --border:#2a2a2a;--border2:#333;
+  --font:'Baloo Da 2',sans-serif;--font2:'Rajdhani',sans-serif;
+  --r:14px;--r2:10px;--shadow:0 4px 24px rgba(0,0,0,0.4);
+}
+html,body{height:100%;background:var(--bg);font-family:var(--font);color:var(--text);overflow:hidden;font-size:14px}
+.app{max-width:430px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden}
+
+/* HEADER */
+.hdr{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 14px;flex-shrink:0}
+.hdr-top{display:flex;justify-content:space-between;align-items:center}
+.hdr-brand{font-family:var(--font2);font-size:20px;font-weight:700;letter-spacing:1px}
+.hdr-brand em{color:var(--fire);font-style:normal}
+.hdr-num{text-align:right}
+.hdr-num-val{font-family:var(--font2);font-size:22px;font-weight:700;color:var(--gold);line-height:1}
+.hdr-num-lbl{font-size:10px;color:var(--text2)}
+.hdr-bot{display:flex;align-items:center;gap:8px;margin-top:7px}
+.sync-pill{display:flex;align-items:center;gap:5px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:11px;cursor:pointer;color:var(--text2);font-family:var(--font)}
+.sdot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0}
+.sdot.off{background:#f59e0b;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.user-pill{margin-left:auto;display:flex;align-items:center;gap:5px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:3px 12px;font-size:11px;cursor:pointer;color:var(--text2)}
+.profit-chip{background:rgba(0,201,122,0.12);border:1px solid rgba(0,201,122,0.3);border-radius:20px;padding:3px 10px;font-size:11px;color:var(--green)}
+.profit-chip.neg{background:rgba(255,68,102,0.12);border-color:rgba(255,68,102,0.3);color:var(--red)}
+
+/* TABS */
+.tabs{display:flex;background:var(--bg2);border-bottom:1px solid var(--border);flex-shrink:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:60px;padding:10px 4px 8px;text-align:center;font-size:12px;font-weight:600;cursor:pointer;color:var(--text3);border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s;font-family:var(--font)}
+.tab.on{color:var(--fire);border-bottom-color:var(--fire)}
+
+/* VIEWS */
+.view{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:16px}
+
+/* AUTH SCREENS */
+.auth-wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;background:var(--bg)}
+.auth-logo{text-align:center;margin-bottom:28px}
+.auth-logo-icon{font-size:52px}
+.auth-logo-name{font-family:var(--font2);font-size:28px;font-weight:700;margin-top:6px;letter-spacing:1px}
+.auth-logo-name em{color:var(--fire);font-style:normal}
+.auth-logo-sub{font-size:12px;color:var(--text2);margin-top:3px}
+.auth-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:22px;width:100%;max-width:380px;box-shadow:var(--shadow)}
+.auth-title{font-size:18px;font-weight:700;margin-bottom:16px}
+.auth-sub{font-size:13px;color:var(--text2);margin-bottom:16px;line-height:1.5}
+.flabel{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px;margin-top:12px}
+.flabel:first-child{margin-top:0}
+.inp{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r2);padding:11px 14px;font-size:14px;font-family:var(--font);color:var(--text);outline:none;transition:border-color .15s}
+.inp:focus{border-color:var(--fire)}
+.inp::placeholder{color:var(--text3)}
+.auth-btn{width:100%;margin-top:16px;padding:13px;background:var(--fire);color:#fff;border:none;border-radius:var(--r2);font-size:15px;font-weight:700;font-family:var(--font);cursor:pointer;transition:opacity .15s}
+.auth-btn:active{opacity:.8}
+.auth-link{text-align:center;margin-top:12px;font-size:13px;color:var(--text2)}
+.auth-link span{color:var(--fire);cursor:pointer;font-weight:600}
+.auth-err{background:rgba(255,68,102,.12);border:1px solid rgba(255,68,102,.3);border-radius:var(--r2);padding:10px 12px;font-size:13px;color:var(--red);margin-top:10px}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.rbtn{padding:12px;border:1.5px solid var(--border2);border-radius:var(--r2);background:var(--bg3);font-size:13px;font-family:var(--font);cursor:pointer;text-align:center;color:var(--text2);font-weight:600;transition:all .15s}
+.rbtn.on{border-color:var(--fire);background:rgba(255,77,0,.1);color:var(--fire)}
+
+/* SECTION LABEL */
+.slbl{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;padding:12px 14px 6px}
+
+/* ITEMS GRID */
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px}
+.icard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:12px;cursor:pointer;transition:all .12s;position:relative;overflow:hidden}
+.icard:active{transform:scale(.95);border-color:var(--fire)}
+.icard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--fire),var(--fire2));opacity:0;transition:opacity .15s}
+.icard:hover::before{opacity:1}
+.icard-name{font-size:13px;font-weight:600;color:var(--text);line-height:1.3}
+.icard-price{font-family:var(--font2);font-size:17px;font-weight:700;color:var(--gold);margin-top:4px}
+
+/* CART */
+.cart-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);margin:10px 12px 0;overflow:hidden}
+.cart-hd{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--border)}
+.cart-title{font-size:13px;font-weight:700}
+.cart-clr{font-size:12px;color:var(--red);cursor:pointer;font-weight:600}
+.cart-empty{font-size:13px;color:var(--text3);text-align:center;padding:16px}
+.citem{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--border)}
+.citem:last-child{border-bottom:none}
+.citem-name{flex:1;font-size:13px;font-weight:500}
+.qbtn{width:28px;height:28px;border:1px solid var(--border2);border-radius:6px;background:var(--bg3);cursor:pointer;font-size:16px;font-weight:700;color:var(--text);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .1s}
+.qbtn:active{background:var(--fire);border-color:var(--fire);color:#fff}
+.qnum{font-size:14px;font-weight:700;min-width:22px;text-align:center}
+.citem-sub{font-family:var(--font2);font-size:15px;font-weight:700;min-width:54px;text-align:right;color:var(--gold)}
+
+/* TOTALS */
+.totals-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);margin:8px 12px 0;padding:12px 14px}
+.trow{display:flex;justify-content:space-between;font-size:13px;padding:2px 0;color:var(--text2)}
+.trow.grand{font-family:var(--font2);font-size:18px;font-weight:700;color:var(--text);border-top:1px solid var(--border);padding-top:8px;margin-top:6px}
+
+/* CUST INPUT */
+.cust-wrap{padding:8px 12px 0}
+.cust-inp{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:10px 14px;font-size:14px;font-family:var(--font);color:var(--text);outline:none}
+.cust-inp:focus{border-color:var(--fire)}
+.cust-inp::placeholder{color:var(--text3)}
+
+/* ACTION BTNS */
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 0}
+.abtn{padding:12px;border-radius:var(--r2);font-size:14px;font-weight:700;font-family:var(--font);cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;gap:6px;transition:opacity .12s}
+.abtn:active{opacity:.8}
+.abtn-pay{grid-column:1/-1;background:var(--fire);color:#fff;padding:15px;font-size:16px}
+.abtn-receipt{background:var(--bg3);color:var(--text);border:1px solid var(--border2)}
+.abtn-cancel{background:rgba(255,68,102,.12);color:var(--red);border:1px solid rgba(255,68,102,.2)}
+
+/* EXPENSE */
+.exp-wrap{padding:10px 12px 0}
+.exp-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.ecats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ecat{padding:5px 12px;border:1px solid var(--border2);border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;background:var(--bg3);color:var(--text2);transition:all .12s;font-family:var(--font)}
+.ecat.on{background:rgba(255,77,0,.15);color:var(--fire2);border-color:var(--fire)}
+.exp-row{display:flex;gap:8px;margin-top:10px}
+.exp-add-btn{padding:10px 16px;background:var(--fire);color:#fff;border:none;border-radius:var(--r2);font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);white-space:nowrap}
+.elist{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.eitem{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border)}
+.eitem:last-child{border-bottom:none}
+.eitem-name{font-size:13px;font-weight:600}
+.eitem-meta{font-size:11px;color:var(--text3);margin-top:1px}
+.eitem-amt{font-family:var(--font2);font-size:16px;font-weight:700;color:var(--red)}
+.edel{background:none;border:none;color:var(--text3);font-size:20px;cursor:pointer;padding:0 4px;line-height:1}
+.exp-total{display:flex;justify-content:space-between;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-top:8px;font-size:14px;font-weight:700}
+
+/* REPORT */
+.rpt-wrap{padding:10px 12px 0}
+.date-filter{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:10px}
+.date-row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.date-inp{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r2);padding:8px 10px;font-size:13px;font-family:var(--font);color:var(--text);outline:none;flex:1;min-width:120px}
+.date-inp:focus{border-color:var(--fire)}
+.date-btn{padding:8px 14px;background:var(--fire);color:#fff;border:none;border-radius:var(--r2);font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);white-space:nowrap}
+.quick-dates{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.qd{padding:4px 10px;border:1px solid var(--border2);border-radius:20px;font-size:12px;cursor:pointer;color:var(--text2);background:var(--bg3);font-family:var(--font)}
+.qd.on{background:rgba(255,77,0,.15);border-color:var(--fire);color:var(--fire2)}
+.profit-card{background:linear-gradient(135deg,var(--bg2),var(--bg3));border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.profit-row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:var(--text2)}
+.profit-net{display:flex;justify-content:space-between;font-family:var(--font2);font-size:20px;font-weight:700;border-top:1px solid var(--border);padding-top:10px;margin-top:8px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.scard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px}
+.scard-lbl{font-size:10px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.scard-val{font-family:var(--font2);font-size:26px;font-weight:700;margin-top:2px;line-height:1}
+.rlist{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:10px}
+.rlist-hd{font-size:11px;font-weight:700;padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text3);text-transform:uppercase;letter-spacing:.5px;display:flex;justify-content:space-between;align-items:center}
+.rrow{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:1px solid var(--border);font-size:13px}
+.rrow:last-child{border-bottom:none}
+.rrow-l{color:var(--text2);flex:1}
+.rrow-r{font-weight:700;font-family:var(--font2);font-size:15px}
+.rrow-r.red{color:var(--red)}
+.rrow-r.green{color:var(--green)}
+.refund-btn{padding:3px 8px;background:rgba(255,68,102,.12);color:var(--red);border:1px solid rgba(255,68,102,.2);border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;font-family:var(--font);white-space:nowrap;margin-left:8px}
+.refunded-badge{padding:3px 8px;background:rgba(160,160,160,.1);color:var(--text3);border-radius:6px;font-size:11px;margin-left:8px}
+
+/* STAFF MANAGE */
+.staff-wrap{padding:10px 12px 0}
+.staff-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.slist{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:10px}
+.sitem{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border)}
+.sitem:last-child{border-bottom:none}
+.savatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--fire),var(--fire2));display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;font-weight:700;color:#fff}
+.sitem-info{flex:1}
+.sitem-name{font-size:13px;font-weight:700}
+.sitem-email{font-size:11px;color:var(--text3);margin-top:1px}
+.sitem-badge{padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700}
+.badge-owner{background:rgba(255,209,102,.15);color:var(--gold);border:1px solid rgba(255,209,102,.3)}
+.badge-staff{background:rgba(77,166,255,.15);color:var(--blue);border:1px solid rgba(77,166,255,.3)}
+.sdel{background:none;border:none;color:var(--text3);font-size:18px;cursor:pointer}
+.invite-info{background:rgba(77,166,255,.1);border:1px solid rgba(77,166,255,.2);border-radius:var(--r2);padding:10px 12px;font-size:12px;color:var(--blue);margin-top:8px;line-height:1.6}
+
+/* MENU MANAGE */
+.menu-wrap{padding:10px 12px 0}
+.mlist{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:10px}
+.mrow{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--border)}
+.mrow:last-child{border-bottom:none}
+.mrow-name{flex:1;font-size:13px;font-weight:600}
+.mrow-price{font-family:var(--font2);font-size:16px;font-weight:700;color:var(--gold)}
+.mdel{background:none;border:none;color:var(--text3);font-size:18px;cursor:pointer}
+.add-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px}
+.add-row{display:flex;gap:8px;margin-top:10px}
+.add-btn{padding:10px 16px;background:var(--green);color:#fff;border:none;border-radius:var(--r2);font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);white-space:nowrap}
+
+/* OVERLAYS */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;z-index:50;backdrop-filter:blur(4px)}
+.ov.ctr{align-items:center}
+.sheet{background:var(--bg2);border-radius:20px 20px 0 0;width:100%;max-width:430px;padding:20px;max-height:92dvh;overflow-y:auto;border-top:1px solid var(--border)}
+.handle{width:40px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 16px}
+.sheet-title{font-size:17px;font-weight:700;margin-bottom:14px}
+.modal{background:var(--bg2);border-radius:var(--r);width:calc(100% - 40px);max-width:380px;padding:20px;max-height:88dvh;overflow-y:auto;border:1px solid var(--border)}
+
+/* RECEIPT */
+.rct-hd{text-align:center;border-bottom:2px dashed var(--border2);padding-bottom:12px;margin-bottom:12px}
+.rct-shop{font-family:var(--font2);font-size:22px;font-weight:700;letter-spacing:1px}
+.rct-shop em{color:var(--fire);font-style:normal}
+.rct-sub-txt{font-size:11px;color:var(--text2);margin-top:2px}
+.rct-item{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}
+.rct-totals{border-top:2px dashed var(--border2);padding-top:10px;margin-top:10px}
+.rct-trow{display:flex;justify-content:space-between;font-size:13px;padding:2px 0;color:var(--text2)}
+.rct-grand{font-family:var(--font2);font-size:17px;font-weight:700;color:var(--text);margin-top:4px}
+.rct-foot{text-align:center;font-size:12px;color:var(--text3);margin-top:12px;line-height:1.7}
+.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.mbtn{padding:11px;border-radius:var(--r2);font-size:13px;font-weight:700;cursor:pointer;border:none;font-family:var(--font)}
+.mbtn-close{background:var(--bg3);color:var(--text2);border:1px solid var(--border2)}
+.mbtn-print{background:var(--bg3);color:var(--text);border:1px solid var(--border2)}
+.mbtn-pay{background:var(--fire);color:#fff}
+
+/* PAYMENT */
+.pay-amt{font-family:var(--font2);font-size:44px;font-weight:700;text-align:center;color:var(--gold);margin-bottom:16px}
+.pmethods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.pm{padding:12px;border:1.5px solid var(--border2);border-radius:var(--r2);text-align:center;font-size:13px;font-weight:600;cursor:pointer;transition:all .12s;font-family:var(--font);color:var(--text2);background:var(--bg3)}
+.pm.on{border-color:var(--fire);background:rgba(255,77,0,.1);color:var(--fire2)}
+
+/* QR SECTION */
+.qr-wrap{padding:10px 12px 0}
+.qr-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px;text-align:center;margin-bottom:10px}
+.qr-box{width:180px;height:180px;margin:12px auto;background:#fff;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;padding:8px}
+.qr-box canvas{width:100%!important;height:100%!important}
+.qr-note{font-size:12px;color:var(--text2);line-height:1.6;margin-top:10px}
+.qr-link{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r2);padding:10px 12px;font-size:12px;color:var(--text2);word-break:break-all;margin-top:8px;text-align:left}
+.qr-copy{width:100%;margin-top:8px;padding:10px;background:var(--fire);color:#fff;border:none;border-radius:var(--r2);font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font)}
+.online-orders{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.oo-badge{background:rgba(255,77,0,.15);color:var(--fire2);border:1px solid rgba(255,77,0,.3);border-radius:20px;padding:2px 8px;font-size:11px;font-weight:700}
+
+/* PENDING ORDER */
+.porder{padding:12px 14px;border-bottom:1px solid var(--border)}
+.porder:last-child{border-bottom:none}
+.porder-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.porder-id{font-size:12px;font-weight:700;color:var(--gold)}
+.porder-time{font-size:11px;color:var(--text3)}
+.porder-items{font-size:13px;color:var(--text2);margin-bottom:6px}
+.porder-btns{display:flex;gap:6px}
+.porder-accept{padding:6px 14px;background:var(--green);color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font)}
+.porder-reject{padding:6px 14px;background:rgba(255,68,102,.12);color:var(--red);border:1px solid rgba(255,68,102,.2);border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font)}
+.porder-total{font-family:var(--font2);font-size:15px;font-weight:700;color:var(--gold)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:11px 20px;border-radius:var(--r2);font-size:13px;font-weight:600;z-index:100;white-space:nowrap;box-shadow:var(--shadow);transition:opacity .3s}
+.toast.hide{opacity:0;pointer-events:none}
+.toast.ok{background:rgba(0,201,122,.15);border-color:rgba(0,201,122,.4);color:var(--green)}
+.toast.err{background:rgba(255,68,102,.15);border-color:rgba(255,68,102,.4);color:var(--red)}
+.hidden{display:none!important}
+.logout-btn{width:100%;margin-top:4px;padding:11px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r2);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);color:var(--text2)}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<!-- ══ AUTH: WELCOME ══ -->
+<div id="sc-welcome">
+  <div class="auth-wrap">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">🐔</div>
+      <div class="auth-logo-name">Food Station <em>By LaLa</em></div>
+      <div class="auth-logo-sub">POS বিলিং সিস্টেম</div>
+    </div>
+    <div class="auth-card">
+      <button class="auth-btn" onclick="goScreen('sc-login')" style="margin-top:0">লগইন করুন</button>
+      <button class="auth-btn" onclick="goScreen('sc-register')" style="background:var(--bg3);color:var(--text);border:1px solid var(--border2);margin-top:10px">নতুন অ্যাকাউন্ট তৈরি করুন</button>
+      <div class="invite-info" style="margin-top:14px">📌 স্টাফ হিসেবে যোগ দিতে মালিকের কাছ থেকে ইমেইল invite নিন</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ AUTH: LOGIN ══ -->
+<div id="sc-login" class="hidden">
+  <div class="auth-wrap">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">🔐</div>
+      <div class="auth-logo-name">লগইন করুন</div>
+    </div>
+    <div class="auth-card">
+      <div class="flabel">ইমেইল</div>
+      <input class="inp" id="li-email" type="email" placeholder="আপনার ইমেইল" />
+      <div class="flabel">পাসওয়ার্ড</div>
+      <input class="inp" id="li-pass" type="password" placeholder="পাসওয়ার্ড" />
+      <div id="li-err" class="auth-err hidden"></div>
+      <button class="auth-btn" onclick="doLogin()">লগইন →</button>
+      <div class="auth-link">অ্যাকাউন্ট নেই? <span onclick="goScreen('sc-register')">নিবন্ধন করুন</span></div>
+      <div class="auth-link" style="margin-top:4px"><span onclick="goScreen('sc-welcome')">← ফিরে যান</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ AUTH: REGISTER ══ -->
+<div id="sc-register" class="hidden">
+  <div class="auth-wrap">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">✨</div>
+      <div class="auth-logo-name">নতুন অ্যাকাউন্ট</div>
+    </div>
+    <div class="auth-card">
+      <div class="flabel">আপনার নাম</div>
+      <input class="inp" id="rg-name" placeholder="পুরো নাম" />
+      <div class="flabel">ইমেইল</div>
+      <input class="inp" id="rg-email" type="email" placeholder="email@example.com" />
+      <div class="flabel">পাসওয়ার্ড</div>
+      <input class="inp" id="rg-pass" type="password" placeholder="কমপক্ষে ৬ অক্ষর" />
+      <div class="flabel">আপনার ভূমিকা</div>
+      <div class="role-grid">
+        <button class="rbtn on" id="rg-r-owner" onclick="selReg('owner')">👑 মালিক</button>
+        <button class="rbtn" id="rg-r-staff" onclick="selReg('staff')">👤 স্টাফ</button>
+      </div>
+      <div id="rg-err" class="auth-err hidden"></div>
+      <button class="auth-btn" onclick="doRegister()">অ্যাকাউন্ট তৈরি করুন →</button>
+      <div class="auth-link"><span onclick="goScreen('sc-login')">← লগইনে ফিরুন</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAIN APP ══ -->
+<div id="sc-main" class="hidden" style="display:none;flex-direction:column;height:100%">
+  <div class="hdr">
+    <div class="hdr-top">
+      <div>
+        <div class="hdr-brand">🐔 FS <em>LaLa</em></div>
+      </div>
+      <div class="hdr-num">
+        <div class="hdr-num-lbl">আজকের বিক্রয়</div>
+        <div class="hdr-num-val" id="hdr-sales">৳0</div>
+      </div>
+    </div>
+    <div class="hdr-bot">
+      <button class="sync-pill" onclick="syncData()"><span class="sdot" id="sdot"></span><span id="stxt">সিঙ্ক</span></button>
+      <div class="profit-chip" id="profit-chip">লাভ ৳0</div>
+      <button class="user-pill" onclick="goTab('rpt')" id="user-pill">—</button>
+    </div>
+  </div>
+  <div class="tabs" id="tabs">
+    <div class="tab on" id="tab-pos" onclick="goTab('pos')">🧾 বিলিং</div>
+    <div class="tab" id="tab-exp" onclick="goTab('exp')">💸 খরচ</div>
+    <div class="tab" id="tab-rpt" onclick="goTab('rpt')">📊 রিপোর্ট</div>
+    <div class="tab owner-tab" id="tab-qr" onclick="goTab('qr')">📱 QR</div>
+    <div class="tab owner-tab" id="tab-staff" onclick="goTab('staff')">👥 স্টাফ</div>
+    <div class="tab owner-tab" id="tab-menu" onclick="goTab('menu')">🍔 মেনু</div>
+  </div>
+
+  <!-- POS -->
+  <div class="view" id="view-pos">
+    <div class="slbl">মেনু আইটেম</div>
+    <div class="igrid" id="igrid"></div>
+    <div class="cust-wrap"><input class="cust-inp" id="cust-name" placeholder="গ্রাহকের নাম (ঐচ্ছিক)" /></div>
+    <div class="cart-box">
+      <div class="cart-hd"><div class="cart-title">🛒 অর্ডার (<span id="cart-cnt">0</span>)</div><div class="cart-clr" onclick="clearCart()">পরিষ্কার</div></div>
+      <div id="cart-body"><div class="cart-empty">আইটেম ট্যাপ করুন যোগ করতে</div></div>
+    </div>
+    <div class="totals-box">
+      <div class="trow"><span>সাবটোটাল</span><span id="sub">৳0</span></div>
+      <div class="trow grand"><span>মোট</span><span id="gtotal">৳0</span></div>
+    </div>
+    <div class="act-grid">
+      <button class="abtn abtn-receipt" onclick="showReceipt()">🖨 রশিদ</button>
+      <button class="abtn abtn-cancel" onclick="clearCart()">🗑 বাতিল</button>
+      <button class="abtn abtn-pay" onclick="showPay()">✅ পেমেন্ট নিন ও প্রিন্ট করুন</button>
+    </div>
+  </div>
+
+  <!-- EXPENSE -->
+  <div class="view hidden" id="view-exp">
+    <div class="exp-wrap">
+      <div class="slbl" style="padding:0 0 8px">নতুন খরচ</div>
+      <div class="exp-card">
+        <div class="flabel" style="margin-top:0">ক্যাটাগরি</div>
+        <div class="ecats" id="ecats">
+          <button class="ecat on" data-c="⛽ তেল/গ্যাস" onclick="selCat(this)">⛽ তেল</button>
+          <button class="ecat" data-c="🥩 কাঁচামাল" onclick="selCat(this)">🥩 কাঁচামাল</button>
+          <button class="ecat" data-c="🔧 মেরামত" onclick="selCat(this)">🔧 মেরামত</button>
+          <button class="ecat" data-c="📦 প্যাকেজিং" onclick="selCat(this)">📦 প্যাকেজিং</button>
+          <button class="ecat" data-c="👤 বেতন" onclick="selCat(this)">👤 বেতন</button>
+          <button class="ecat" data-c="📝 অন্যান্য" onclick="selCat(this)">📝 অন্যান্য</button>
+        </div>
+        <input class="inp" id="exp-desc" placeholder="বিবরণ..." style="margin-top:8px" />
+        <div class="exp-row">
+          <input class="inp" id="exp-amt" type="number" inputmode="numeric" placeholder="৳ পরিমাণ" style="flex:1" />
+          <button class="exp-add-btn" onclick="addExp()">+ যোগ</button>
+        </div>
+      </div>
+      <div class="slbl" style="padding:0 0 8px">আজকের খরচ</div>
+      <div class="elist" id="elist"><div class="cart-empty" style="padding:16px">কোনো খরচ নেই</div></div>
+      <div class="exp-total"><span>মোট খরচ</span><span style="color:var(--red)" id="exp-total">৳0</span></div>
+    </div>
+  </div>
+
+  <!-- REPORT -->
+  <div class="view hidden" id="view-rpt">
+    <div class="rpt-wrap">
+      <div class="date-filter">
+        <div class="flabel" style="margin-top:0">তারিখ ফিল্টার</div>
+        <div class="quick-dates" id="qdates">
+          <span class="qd on" data-q="today" onclick="selQD(this)">আজ</span>
+          <span class="qd" data-q="yesterday" onclick="selQD(this)">গতকাল</span>
+          <span class="qd" data-q="week" onclick="selQD(this)">এই সপ্তাহ</span>
+          <span class="qd" data-q="month" onclick="selQD(this)">এই মাস</span>
+          <span class="qd" data-q="all" onclick="selQD(this)">সব</span>
+        </div>
+        <div class="date-row">
+          <input class="date-inp" id="d-from" type="date" />
+          <span style="color:var(--text3);font-size:12px">থেকে</span>
+          <input class="date-inp" id="d-to" type="date" />
+          <button class="date-btn" onclick="applyDateFilter()">দেখুন</button>
+        </div>
+      </div>
+      <div class="profit-card">
+        <div class="profit-row"><span>💰 বিক্রয়</span><span id="r-sales" style="color:var(--green)">৳0</span></div>
+        <div class="profit-row"><span>💸 খরচ</span><span id="r-exp" style="color:var(--red)">৳0</span></div>
+        <div class="profit-row"><span>↩ রিফান্ড</span><span id="r-refund" style="color:var(--red)">৳0</span></div>
+        <div class="profit-net"><span>📈 নিট লাভ</span><span id="r-net">৳0</span></div>
+      </div>
+      <div class="sgrid">
+        <div class="scard"><div class="scard-lbl">অর্ডার</div><div class="scard-val" style="color:var(--blue)" id="r-orders">0</div></div>
+        <div class="scard"><div class="scard-lbl">গড় বিল</div><div class="scard-val" style="color:var(--green)" id="r-avg">৳0</div></div>
+        <div class="scard"><div class="scard-lbl">সর্বোচ্চ</div><div class="scard-val" style="color:var(--gold)" id="r-max">৳0</div></div>
+        <div class="scard"><div class="scard-lbl">রিফান্ড</div><div class="scard-val" style="color:var(--red)" id="r-rcnt">0</div></div>
+      </div>
+      <div class="rlist">
+        <div class="rlist-hd"><span>বিক্রয় তালিকা</span></div>
+        <div id="r-slist"><div class="cart-empty" style="padding:14px">কোনো বিক্রয় নেই</div></div>
+      </div>
+      <div class="rlist">
+        <div class="rlist-hd"><span>খরচ তালিকা</span></div>
+        <div id="r-elist"><div class="cart-empty" style="padding:14px">কোনো খরচ নেই</div></div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">🚪 লগআউট করুন</button>
+    </div>
+  </div>
+
+  <!-- QR ORDERS -->
+  <div class="view hidden" id="view-qr">
+    <div class="qr-wrap">
+      <div class="qr-card">
+        <div style="font-size:15px;font-weight:700;margin-bottom:4px">📱 কাস্টমার QR কোড</div>
+        <div style="font-size:12px;color:var(--text2)">কাস্টমার স্ক্যান করে নিজে অর্ডার ও পেমেন্ট করতে পারবে</div>
+        <div class="qr-box" id="qr-box"><canvas id="qr-canvas"></canvas></div>
+        <div class="qr-note">🔗 এই লিংক কাস্টমারকে দিন অথবা QR প্রিন্ট করে টেবিলে রাখুন</div>
+        <div class="qr-link" id="qr-link-txt">লোড হচ্ছে...</div>
+        <button class="qr-copy" onclick="copyQRLink()">📋 লিংক কপি করুন</button>
+        <button class="qr-copy" style="background:var(--bg3);border:1px solid var(--border2);color:var(--text);margin-top:8px" onclick="printQR()">🖨 QR প্রিন্ট করুন</button>
+      </div>
+      <div class="slbl" style="padding:0 0 8px">অনলাইন অর্ডার (<span id="online-cnt">0</span> পেন্ডিং)</div>
+      <div class="online-orders rlist" id="online-orders"><div class="cart-empty" style="padding:14px">কোনো অনলাইন অর্ডার নেই</div></div>
+    </div>
+  </div>
+
+  <!-- STAFF MANAGE -->
+  <div class="view hidden" id="view-staff">
+    <div class="staff-wrap">
+      <div class="slbl" style="padding:0 0 8px">দলের সদস্যরা</div>
+      <div class="slist" id="staff-list"></div>
+      <div class="slbl" style="padding:12px 0 8px">স্টাফ যোগ করুন</div>
+      <div class="staff-card">
+        <div class="flabel" style="margin-top:0">স্টাফের নাম</div>
+        <input class="inp" id="st-name" placeholder="নাম" />
+        <div class="flabel">স্টাফের ইমেইল</div>
+        <input class="inp" id="st-email" type="email" placeholder="staff@email.com" />
+        <button class="auth-btn" style="margin-top:12px" onclick="addStaff()">+ স্টাফ যোগ করুন</button>
+        <div class="invite-info">✉️ স্টাফ এই ইমেইল দিয়ে লগইন করবে। প্রথম লগইনে নিজে পাসওয়ার্ড সেট করবে।<br>🔑 ডিফল্ট পাসওয়ার্ড: <b>staff123</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU MANAGE -->
+  <div class="view hidden" id="view-menu">
+    <div class="menu-wrap">
+      <div class="slbl" style="padding:0 0 8px">মেনু তালিকা</div>
+      <div class="mlist" id="mlist"></div>
+      <div class="slbl" style="padding:12px 0 8px">নতুন আইটেম</div>
+      <div class="add-card">
+        <input class="inp" id="new-name" placeholder="আইটেমের নাম" />
+        <div class="add-row">
+          <input class="inp" id="new-price" type="number" inputmode="numeric" placeholder="দাম ৳" style="flex:1" />
+          <button class="add-btn" onclick="addItem()">+ যোগ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /sc-main -->
+
+<!-- RECEIPT SHEET -->
+<div class="ov hidden" id="ov-rct" onclick="closeOv(event,'ov-rct')">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="handle"></div>
+    <div class="rct-hd">
+      <div class="rct-shop">🐔 Food Station <em>By LaLa</em></div>
+      <div class="rct-sub-txt">Good Food Good Mood</div>
+      <div class="rct-sub-txt" id="rct-date"></div>
+      <div class="rct-sub-txt" id="rct-cust"></div>
+      <div class="rct-sub-txt" id="rct-staff"></div>
+    </div>
+    <div id="rct-items"></div>
+    <div class="rct-totals">
+      <div class="rct-trow"><span>সাবটোটাল</span><span id="rct-sub">৳0</span></div>
+      <div class="rct-trow rct-grand"><span>মোট পরিশোধ</span><span id="rct-total">৳0</span></div>
+    </div>
+    <div class="rct-foot">ধন্যবাদ আসার জন্য! 🙏<br>আবার আসবেন · Food Station By LaLa</div>
+    <div class="mbtns">
+      <button class="mbtn mbtn-close" onclick="closeOv(null,'ov-rct')">বন্ধ</button>
+      <button class="mbtn mbtn-print" onclick="doPrint()">🖨 প্রিন্ট</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT SHEET -->
+<div class="ov hidden" id="ov-pay" onclick="closeOv(event,'ov-pay')">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="handle"></div>
+    <div class="sheet-title">💳 পেমেন্ট গ্রহণ</div>
+    <div class="pay-amt" id="pay-amt">৳0</div>
+    <div class="pmethods">
+      <div class="pm on" id="pm-cash" onclick="selPM('cash')">💵 নগদ</div>
+      <div class="pm" id="pm-bkash" onclick="selPM('bkash')">📱 bKash</div>
+      <div class="pm" id="pm-nagad" onclick="selPM('nagad')">📱 Nagad</div>
+      <div class="pm" id="pm-card" onclick="selPM('card')">💳 কার্ড</div>
+    </div>
+    <button class="abtn abtn-pay" style="width:100%;padding:15px;font-size:15px" onclick="confirmPay()">✅ নিশ্চিত করুন ও প্রিন্ট</button>
+    <button class="mbtn mbtn-close" style="width:100%;margin-top:8px" onclick="closeOv(null,'ov-pay')">বাতিল</button>
+  </div>
+</div>
+
+<!-- REFUND MODAL -->
+<div class="ov ctr hidden" id="ov-refund" onclick="closeOv(event,'ov-refund')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="sheet-title">↩ রিফান্ড</div>
+    <div id="refund-info" style="font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.6"></div>
+    <div class="flabel">রিফান্ডের কারণ</div>
+    <input class="inp" id="refund-reason" placeholder="কারণ লিখুন..." />
+    <div class="mbtns">
+      <button class="mbtn mbtn-close" onclick="closeOv(null,'ov-refund')">বাতিল</button>
+      <button class="mbtn" style="background:var(--red);color:#fff" onclick="confirmRefund()">↩ রিফান্ড করুন</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast hide" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// ════════════════════════════════
+// STATE
+// ════════════════════════════════
+const SKEY='fs_lala_main_v4';
+let S={
+  users:[
+    {id:'owner1',name:'Nazmul Hossain',email:'nahim3343@gmail.com',pass:'1234',role:'owner'}
+  ],
+  menuItems:[
+    {id:1,name:'Chicken Fry (Regular)',price:60},
+    {id:2,name:'Chicken Fry (Al-baik)',price:70},
+    {id:3,name:'Chicken Patti Burger',price:60},
+    {id:4,name:'Chicken Tenders',price:100},
+    {id:5,name:'French Fries',price:50},
+    {id:6,name:'Fries With Chicken',price:100},
+    {id:7,name:'Meetbox',price:100},
+    {id:8,name:'Naga Burger',price:70},
+    {id:9,name:'Zinger Burger',price:80},
+  ],
+  sales:[],expenses:[],onlineOrders:[],orderNum:1
+};
+let cart={},curUser=null,payMethod='cash',expCat='⛽ তেল/গ্যাস';
+let regRole='owner',filterFrom=null,filterTo=null,refundTarget=null;
+
+// ════════════════════════════════
+// STORAGE
+// ════════════════════════════════
+async function load(){
+  try{
+    const r=await window.storage.get(SKEY,true);
+    if(r&&r.value){const d=JSON.parse(r.value);Object.assign(S,d);}
+    syncUI(true);
+  }catch(e){syncUI(false);}
+}
+async function save(){
+  try{await window.storage.set(SKEY,JSON.stringify(S),true);syncUI(true);}
+  catch(e){syncUI(false);}
+}
+async function syncData(){
+  document.getElementById('stxt').textContent='সিঙ্ক হচ্ছে...';
+  await load();renderAll();toast('আপডেট হয়েছে ✓','ok');
+}
+function syncUI(ok){
+  document.getElementById('sdot').className='sdot'+(ok?'':' off');
+  document.getElementById('stxt').textContent=ok?'✓ সিঙ্ক':'অফলাইন';
+}
+
+// ════════════════════════════════
+// SCREEN ROUTING
+// ════════════════════════════════
+function goScreen(id){
+  ['sc-welcome','sc-login','sc-register'].forEach(s=>{
+    const el=document.getElementById(s);
+    if(el) el.classList.toggle('hidden',s!==id);
+  });
+}
+
+// ════════════════════════════════
+// AUTH
+// ════════════════════════════════
+function selReg(r){
+  regRole=r;
+  document.getElementById('rg-r-owner').classList.toggle('on',r==='owner');
+  document.getElementById('rg-r-staff').classList.toggle('on',r==='staff');
+}
+async function doRegister(){
+  const name=document.getElementById('rg-name').value.trim();
+  const email=document.getElementById('rg-email').value.trim().toLowerCase();
+  const pass=document.getElementById('rg-pass').value;
+  const errEl=document.getElementById('rg-err');
+  errEl.classList.add('hidden');
+  if(!name){showErr(errEl,'নাম দিন');return;}
+  if(!email||!email.includes('@')){showErr(errEl,'সঠিক ইমেইল দিন');return;}
+  if(pass.length<4){showErr(errEl,'পাসওয়ার্ড কমপক্ষে ৪ অক্ষর দিন');return;}
+  await load();
+  if(S.users.find(u=>u.email===email)){showErr(errEl,'এই ইমেইল ইতোমধ্যে নিবন্ধিত');return;}
+  // staff can only register if invited
+  if(regRole==='staff'&&!S.users.find(u=>u.email===email&&u.role==='staff_invited')){
+    showErr(errEl,'স্টাফ নিবন্ধনের জন্য মালিকের invitation দরকার। মালিকের সাথে যোগাযোগ করুন।');return;
+  }
+  S.users.push({id:'u'+Date.now(),name,email,pass,role:regRole==='owner'?'owner':'staff'});
+  await save();
+  toast('অ্যাকাউন্ট তৈরি হয়েছে! লগইন করুন','ok');
+  goScreen('sc-login');
+}
+async function doLogin(){
+  const email=document.getElementById('li-email').value.trim().toLowerCase();
+  const pass=document.getElementById('li-pass').value;
+  const errEl=document.getElementById('li-err');
+  errEl.classList.add('hidden');
+  await load();
+  // check invited staff (default pass)
+  let user=S.users.find(u=>u.email===email&&u.role==='staff_invited'&&pass==='staff123');
+  if(user){user.role='staff';user.pass=pass;await save();}
+  else user=S.users.find(u=>u.email===email&&u.pass===pass);
+  if(!user){showErr(errEl,'ইমেইল বা পাসওয়ার্ড ভুল');return;}
+  curUser=user;
+  startApp();
+}
+function showErr(el,msg){el.textContent=msg;el.classList.remove('hidden');}
+function doLogout(){
+  curUser=null;cart={};
+  document.getElementById('sc-main').style.display='none';
+  document.getElementById('sc-main').classList.add('hidden');
+  goScreen('sc-welcome');
+  goTab('pos');
+}
+function startApp(){
+  document.getElementById('sc-welcome').classList.add('hidden');
+  document.getElementById('sc-login').classList.add('hidden');
+  document.getElementById('sc-register').classList.add('hidden');
+  const m=document.getElementById('sc-main');
+  m.classList.remove('hidden');m.style.display='flex';
+  document.getElementById('user-pill').textContent=(curUser.role==='owner'?'👑 ':'👤 ')+curUser.name.split(' ')[0];
+  document.querySelectorAll('.owner-tab').forEach(t=>t.classList.toggle('hidden',curUser.role!=='owner'));
+  // default dates
+  const today=todayStr();
+  document.getElementById('d-from').value=today;
+  document.getElementById('d-to').value=today;
+  filterFrom=today;filterTo=today;
+  renderAll();generateQR();renderOnlineOrders();
+}
+
+// ════════════════════════════════
+// TABS
+// ════════════════════════════════
+function goTab(t){
+  ['pos','exp','rpt','qr','staff','menu'].forEach(x=>{
+    document.getElementById('tab-'+x)?.classList.toggle('on',x===t);
+    document.getElementById('view-'+x)?.classList.toggle('hidden',x!==t);
+  });
+  if(t==='rpt')renderReport();
+  if(t==='exp')renderExpenses();
+  if(t==='staff')renderStaff();
+  if(t==='menu')renderMenuManage();
+  if(t==='qr'){generateQR();renderOnlineOrders();}
+}
+
+// ════════════════════════════════
+// HEADER
+// ════════════════════════════════
+function updateHeader(){
+  const today=todayStr();
+  const s=S.sales.filter(x=>x.date.startsWith(today)&&!x.refunded).reduce((a,x)=>a+x.total,0);
+  const e=S.expenses.filter(x=>x.date.startsWith(today)).reduce((a,x)=>a+x.amount,0);
+  const net=s-e;
+  document.getElementById('hdr-sales').textContent='৳'+s;
+  const pc=document.getElementById('profit-chip');
+  pc.textContent='লাভ ৳'+net;
+  pc.className='profit-chip'+(net<0?' neg':'');
+}
+
+// ════════════════════════════════
+// POS
+// ════════════════════════════════
+function renderItems(){
+  document.getElementById('igrid').innerHTML=S.menuItems.map(it=>`
+    <div class="icard" onclick="addCart(${it.id})">
+      <div class="icard-name">${it.name}</div>
+      <div class="icard-price">৳${it.price}</div>
+    </div>`).join('');
+}
+function addCart(id){cart[id]=(cart[id]||0)+1;renderCart();}
+function remCart(id){if(cart[id]>1)cart[id]--;else delete cart[id];renderCart();}
+function clearCart(){cart={};document.getElementById('cust-name').value='';renderCart();}
+function renderCart(){
+  const keys=Object.keys(cart);
+  document.getElementById('cart-cnt').textContent=keys.reduce((s,k)=>s+cart[k],0);
+  const el=document.getElementById('cart-body');
+  if(!keys.length){el.innerHTML='<div class="cart-empty">আইটেম ট্যাপ করুন যোগ করতে</div>';updateTotals();return;}
+  el.innerHTML=keys.map(id=>{
+    const it=S.menuItems.find(m=>m.id==id);if(!it)return'';
+    return`<div class="citem">
+      <span class="citem-name">${it.name}</span>
+      <button class="qbtn" onclick="remCart(${id})">−</button>
+      <span class="qnum">${cart[id]}</span>
+      <button class="qbtn" onclick="addCart(${id})">+</button>
+      <span class="citem-sub">৳${it.price*cart[id]}</span>
+    </div>`;
+  }).join('');
+  updateTotals();
+}
+function calcTotal(){return Object.keys(cart).reduce((s,id)=>{const it=S.menuItems.find(m=>m.id==id);return s+(it?it.price*cart[id]:0);},0);}
+function updateTotals(){const t=calcTotal();document.getElementById('sub').textContent='৳'+t;document.getElementById('gtotal').textContent='৳'+t;}
+
+// ════════════════════════════════
+// RECEIPT
+// ════════════════════════════════
+function buildRct(){
+  return{cust:document.getElementById('cust-name').value||'অতিথি',staff:curUser.name,
+    date:new Date().toLocaleString('bn-BD'),items:Object.keys(cart).map(id=>{
+      const it=S.menuItems.find(m=>m.id==id);
+      return{name:it.name,qty:cart[id],sub:it.price*cart[id]};
+    }),total:calcTotal(),method:payMethod};
+}
+function fillRct(d){
+  document.getElementById('rct-date').textContent=d.date;
+  document.getElementById('rct-cust').textContent='গ্রাহক: '+d.cust;
+  document.getElementById('rct-staff').textContent='স্টাফ: '+d.staff;
+  document.getElementById('rct-items').innerHTML=d.items.map(i=>`<div class="rct-item"><span>${i.name} ×${i.qty}</span><span>৳${i.sub}</span></div>`).join('');
+  document.getElementById('rct-sub').textContent='৳'+d.total;
+  document.getElementById('rct-total').textContent='৳'+d.total;
+}
+function showReceipt(){
+  if(!Object.keys(cart).length){toast('আইটেম যোগ করুন!','err');return;}
+  fillRct(buildRct());
+  document.getElementById('ov-rct').classList.remove('hidden');
+}
+function doPrint(d){
+  if(!d)d=buildRct();
+  const lines=d.items.map(i=>`${i.name} x${i.qty}   ৳${i.sub}`);
+  const txt=[
+    '================================',
+    '   Food Station By LaLa 🐔',
+    '    Good Food Good Mood',
+    '================================',
+    `অর্ডার #${S.orderNum}`,
+    `গ্রাহক: ${d.cust}`,
+    `স্টাফ: ${d.staff}`,
+    `তারিখ: ${d.date}`,
+    `পেমেন্ট: ${d.method}`,
+    '--------------------------------',
+    ...lines,
+    '--------------------------------',
+    `মোট: ৳${d.total}`,
+    '================================',
+    '    ধন্যবাদ! আবার আসবেন 🙏',
+    '================================'
+  ].join('\n');
+  const w=window.open('','_blank','width=380,height=580');
+  if(w){w.document.write(`<!DOCTYPE html><html><head><title>রশিদ #${S.orderNum}</title>
+    <style>*{margin:0;padding:0}body{font-family:monospace;font-size:13px}pre{padding:16px;white-space:pre-wrap}
+    @media print{@page{size:80mm auto;margin:0}}</style>
+    </head><body><pre>${txt}</pre><script>window.onload=()=>{window.print()}<\/script></body></html>`);
+    w.document.close();}
+  closeOv(null,'ov-rct');
+}
+
+// ════════════════════════════════
+// PAYMENT
+// ════════════════════════════════
+function showPay(){
+  if(!Object.keys(cart).length){toast('আইটেম যোগ করুন!','err');return;}
+  document.getElementById('pay-amt').textContent='৳'+calcTotal();
+  document.getElementById('ov-pay').classList.remove('hidden');
+}
+function selPM(m){
+  payMethod=m;
+  ['cash','bkash','nagad','card'].forEach(k=>document.getElementById('pm-'+k).classList.toggle('on',k===m));
+}
+async function confirmPay(){
+  const d=buildRct();
+  S.sales.push({id:'s'+Date.now(),num:S.orderNum++,cust:d.cust,total:d.total,method:d.method,staff:d.staff,date:new Date().toISOString(),refunded:false,refundReason:''});
+  closeOv(null,'ov-pay');
+  await save();
+  toast('পেমেন্ট সফল! ৳'+d.total+' ✓','ok');
+  updateHeader();
+  fillRct(d);
+  setTimeout(()=>doPrint(d),300);
+  clearCart();
+}
+
+// ════════════════════════════════
+// REFUND
+// ════════════════════════════════
+function openRefund(saleId){
+  const s=S.sales.find(x=>x.id===saleId);if(!s)return;
+  refundTarget=saleId;
+  document.getElementById('refund-info').innerHTML=`অর্ডার #${s.num}<br>গ্রাহক: ${s.cust}<br>পরিমাণ: <b style="color:var(--gold)">৳${s.total}</b><br>পদ্ধতি: ${s.method}`;
+  document.getElementById('refund-reason').value='';
+  document.getElementById('ov-refund').classList.remove('hidden');
+}
+async function confirmRefund(){
+  const reason=document.getElementById('refund-reason').value.trim();
+  if(!reason){toast('কারণ লিখুন','err');return;}
+  const s=S.sales.find(x=>x.id===refundTarget);
+  if(s){s.refunded=true;s.refundReason=reason;}
+  closeOv(null,'ov-refund');
+  await save();
+  toast('রিফান্ড সম্পন্ন ✓','ok');
+  renderReport();updateHeader();
+}
+
+// ════════════════════════════════
+// EXPENSE
+// ════════════════════════════════
+function selCat(el){
+  expCat=el.dataset.c;
+  document.querySelectorAll('.ecat').forEach(e=>e.classList.remove('on'));
+  el.classList.add('on');
+}
+async function addExp(){
+  const desc=document.getElementById('exp-desc').value.trim();
+  const amt=parseInt(document.getElementById('exp-amt').value);
+  if(!desc||!amt||amt<=0){toast('বিবরণ ও পরিমাণ দিন','err');return;}
+  S.expenses.push({id:'e'+Date.now(),cat:expCat,desc,amount:amt,staff:curUser.name,date:new Date().toISOString()});
+  document.getElementById('exp-desc').value='';document.getElementById('exp-amt').value='';
+  await save();renderExpenses();updateHeader();toast('খরচ যোগ হয়েছে ✓','ok');
+}
+function renderExpenses(){
+  const today=todayStr();
+  const todayExps=S.expenses.filter(x=>x.date.startsWith(today));
+  const el=document.getElementById('elist');
+  el.innerHTML=todayExps.length?[...todayExps].reverse().map(e=>`
+    <div class="eitem">
+      <div><div class="eitem-name">${e.cat} — ${e.desc}</div>
+        <div class="eitem-meta">${fmtTime(e.date)} · ${e.staff}</div></div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span class="eitem-amt">৳${e.amount}</span>
+        ${curUser.role==='owner'?`<button class="edel" onclick="delExp('${e.id}')">×</button>`:''}
+      </div>
+    </div>`).join(''):'<div class="cart-empty" style="padding:16px">কোনো খরচ নেই</div>';
+  document.getElementById('exp-total').textContent='৳'+todayExps.reduce((s,x)=>s+x.amount,0);
+}
+async function delExp(id){S.expenses=S.expenses.filter(e=>e.id!==id);await save();renderExpenses();updateHeader();}
+
+// ════════════════════════════════
+// REPORT WITH DATE FILTER
+// ════════════════════════════════
+function todayStr(){return new Date().toISOString().slice(0,10);}
+function fmtTime(iso){return new Date(iso).toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'});}
+function fmtDate(iso){return new Date(iso).toLocaleDateString('bn-BD');}
+function selQD(el){
+  document.querySelectorAll('.qd').forEach(e=>e.classList.remove('on'));
+  el.classList.add('on');
+  const t=new Date(),td=todayStr();
+  const q=el.dataset.q;
+  if(q==='today'){filterFrom=td;filterTo=td;}
+  else if(q==='yesterday'){
+    const y=new Date(t);y.setDate(y.getDate()-1);
+    const ys=y.toISOString().slice(0,10);filterFrom=ys;filterTo=ys;
+  }else if(q==='week'){
+    const w=new Date(t);w.setDate(w.getDate()-6);filterFrom=w.toISOString().slice(0,10);filterTo=td;
+  }else if(q==='month'){
+    filterFrom=td.slice(0,7)+'-01';filterTo=td;
+  }else{filterFrom=null;filterTo=null;}
+  document.getElementById('d-from').value=filterFrom||'';
+  document.getElementById('d-to').value=filterTo||'';
+  renderReport();
+}
+function applyDateFilter(){
+  filterFrom=document.getElementById('d-from').value||null;
+  filterTo=document.getElementById('d-to').value||null;
+  document.querySelectorAll('.qd').forEach(e=>e.classList.remove('on'));
+  renderReport();
+}
+function inRange(iso){
+  const d=iso.slice(0,10);
+  if(filterFrom&&d<filterFrom)return false;
+  if(filterTo&&d>filterTo)return false;
+  return true;
+}
+function renderReport(){
+  const sales=S.sales.filter(x=>inRange(x.date));
+  const exps=S.expenses.filter(x=>inRange(x.date));
+  const activeSales=sales.filter(x=>!x.refunded);
+  const refunded=sales.filter(x=>x.refunded);
+  const sTotal=activeSales.reduce((a,x)=>a+x.total,0);
+  const eTotal=exps.reduce((a,x)=>a+x.amount,0);
+  const rTotal=refunded.reduce((a,x)=>a+x.total,0);
+  const net=sTotal-eTotal-rTotal;
+  document.getElementById('r-sales').textContent='৳'+sTotal;
+  document.getElementById('r-exp').textContent='৳'+eTotal;
+  document.getElementById('r-refund').textContent='৳'+rTotal;
+  const netEl=document.getElementById('r-net');
+  netEl.textContent='৳'+net;netEl.style.color=net>=0?'var(--green)':'var(--red)';
+  document.getElementById('r-orders').textContent=activeSales.length;
+  document.getElementById('r-avg').textContent='৳'+(activeSales.length?Math.round(sTotal/activeSales.length):0);
+  document.getElementById('r-max').textContent='৳'+(activeSales.length?Math.max(...activeSales.map(x=>x.total)):0);
+  document.getElementById('r-rcnt').textContent=refunded.length;
+  // sales list
+  const sl=document.getElementById('r-slist');
+  sl.innerHTML=sales.length?[...sales].reverse().map(s=>`
+    <div class="rrow">
+      <div class="rrow-l">#${s.num} ${s.cust}<br><small>${fmtDate(s.date)} ${fmtTime(s.date)} · ${s.staff} · ${s.method}</small></div>
+      <div style="display:flex;align-items:center;flex-shrink:0">
+        <span class="rrow-r ${s.refunded?'red':'green'}">৳${s.total}</span>
+        ${s.refunded?`<span class="refunded-badge">↩ রিফান্ড</span>`:`<button class="refund-btn" onclick="openRefund('${s.id}')">↩ রিফান্ড</button>`}
+      </div>
+    </div>`).join(''):'<div class="cart-empty" style="padding:14px">কোনো বিক্রয় নেই</div>';
+  const el=document.getElementById('r-elist');
+  el.innerHTML=exps.length?[...exps].map(e=>`
+    <div class="rrow"><div class="rrow-l">${e.cat}: ${e.desc}<br><small>${fmtDate(e.date)} · ${e.staff}</small></div>
+    <span class="rrow-r red">৳${e.amount}</span></div>`).join(''):'<div class="cart-empty" style="padding:14px">কোনো খরচ নেই</div>';
+}
+
+// ════════════════════════════════
+// STAFF MANAGE
+// ════════════════════════════════
+function renderStaff(){
+  const el=document.getElementById('staff-list');
+  el.innerHTML=S.users.map(u=>`
+    <div class="sitem">
+      <div class="savatar">${u.name.charAt(0)}</div>
+      <div class="sitem-info">
+        <div class="sitem-name">${u.name}</div>
+        <div class="sitem-email">${u.email}</div>
+      </div>
+      <span class="sitem-badge ${u.role==='owner'?'badge-owner':'badge-staff'}">${u.role==='owner'?'মালিক':'স্টাফ'}</span>
+      ${u.id!==curUser.id&&u.role!=='owner'?`<button class="sdel" onclick="delStaff('${u.id}')">×</button>`:''}
+    </div>`).join('');
+}
+async function addStaff(){
+  const name=document.getElementById('st-name').value.trim();
+  const email=document.getElementById('st-email').value.trim().toLowerCase();
+  if(!name||!email||!email.includes('@')){toast('নাম ও সঠিক ইমেইল দিন','err');return;}
+  if(S.users.find(u=>u.email===email)){toast('এই ইমেইল ইতোমধ্যে আছে','err');return;}
+  S.users.push({id:'u'+Date.now(),name,email,pass:'staff123',role:'staff'});
+  document.getElementById('st-name').value='';document.getElementById('st-email').value='';
+  await save();renderStaff();
+  toast(`${name} যোগ হয়েছে! পাসওয়ার্ড: staff123`,'ok');
+}
+async function delStaff(id){
+  S.users=S.users.filter(u=>u.id!==id);
+  await save();renderStaff();toast('স্টাফ সরানো হয়েছে','ok');
+}
+
+// ════════════════════════════════
+// MENU MANAGE
+// ════════════════════════════════
+function renderMenuManage(){
+  document.getElementById('mlist').innerHTML=S.menuItems.map(it=>`
+    <div class="mrow">
+      <span class="mrow-name">${it.name}</span>
+      <span class="mrow-price">৳${it.price}</span>
+      <button class="mdel" onclick="delItem(${it.id})">×</button>
+    </div>`).join('');
+}
+async function addItem(){
+  const n=document.getElementById('new-name').value.trim();
+  const p=parseInt(document.getElementById('new-price').value);
+  if(!n||!p||p<=0){toast('নাম ও দাম দিন','err');return;}
+  const id=Math.max(...S.menuItems.map(m=>m.id),0)+1;
+  S.menuItems.push({id,name:n,price:p});
+  document.getElementById('new-name').value='';document.getElementById('new-price').value='';
+  await save();renderItems();renderMenuManage();toast(n+' যোগ হয়েছে ✓','ok');
+}
+async function delItem(id){
+  S.menuItems=S.menuItems.filter(m=>m.id!==id);
+  delete cart[id];
+  await save();renderItems();renderCart();renderMenuManage();
+}
+
+// ════════════════════════════════
+// QR CODE & ONLINE ORDERS
+// ════════════════════════════════
+let qrGenerated=false;
+function generateQR(){
+  const baseURL=window.location.href.replace(/\/[^\/]*$/, '/');
+  const orderURL=window.location.href.split('?')[0].replace('.html','_order.html')+'?shop=foodstation_lala';
+  document.getElementById('qr-link-txt').textContent=orderURL;
+  if(!qrGenerated){
+    try{
+      const canvas=document.getElementById('qr-canvas');
+      // Simple QR visual representation
+      const box=document.getElementById('qr-box');
+      box.innerHTML=`<div style="text-align:center;padding:8px">
+        <div style="font-size:11px;color:#333;margin-bottom:6px;font-family:monospace">SCAN TO ORDER</div>
+        <svg viewBox="0 0 100 100" width="140" height="140" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="100" fill="white"/>
+          <!-- QR finder patterns -->
+          <rect x="5" y="5" width="30" height="30" fill="none" stroke="#000" stroke-width="3"/>
+          <rect x="10" y="10" width="20" height="20" fill="#000"/>
+          <rect x="65" y="5" width="30" height="30" fill="none" stroke="#000" stroke-width="3"/>
+          <rect x="70" y="10" width="20" height="20" fill="#000"/>
+          <rect x="5" y="65" width="30" height="30" fill="none" stroke="#000" stroke-width="3"/>
+          <rect x="10" y="70" width="20" height="20" fill="#000"/>
+          <!-- Data modules -->
+          <rect x="40" y="5" width="5" height="5" fill="#000"/>
+          <rect x="50" y="5" width="5" height="5" fill="#000"/>
+          <rect x="45" y="15" width="5" height="5" fill="#000"/>
+          <rect x="55" y="15" width="5" height="5" fill="#000"/>
+          <rect x="40" y="25" width="5" height="5" fill="#000"/>
+          <rect x="50" y="25" width="5" height="5" fill="#000"/>
+          <rect x="5" y="40" width="5" height="5" fill="#000"/>
+          <rect x="15" y="40" width="5" height="5" fill="#000"/>
+          <rect x="25" y="40" width="5" height="5" fill="#000"/>
+          <rect x="40" y="40" width="5" height="5" fill="#000"/>
+          <rect x="55" y="40" width="5" height="5" fill="#000"/>
+          <rect x="70" y="40" width="5" height="5" fill="#000"/>
+          <rect x="85" y="40" width="5" height="5" fill="#000"/>
+          <rect x="5" y="50" width="5" height="5" fill="#000"/>
+          <rect x="20" y="50" width="5" height="5" fill="#000"/>
+          <rect x="35" y="50" width="5" height="5" fill="#000"/>
+          <rect x="50" y="50" width="5" height="5" fill="#000"/>
+          <rect x="65" y="50" width="5" height="5" fill="#000"/>
+          <rect x="80" y="50" width="5" height="5" fill="#000"/>
+          <rect x="5" y="60" width="5" height="5" fill="#000"/>
+          <rect x="15" y="60" width="5" height="5" fill="#000"/>
+          <rect x="30" y="60" width="5" height="5" fill="#000"/>
+          <rect x="45" y="60" width="5" height="5" fill="#000"/>
+          <rect x="60" y="60" width="5" height="5" fill="#000"/>
+          <rect x="75" y="60" width="5" height="5" fill="#000"/>
+          <rect x="90" y="60" width="5" height="5" fill="#000"/>
+          <rect x="40" y="70" width="5" height="5" fill="#000"/>
+          <rect x="50" y="75" width="5" height="5" fill="#000"/>
+          <rect x="60" y="70" width="5" height="5" fill="#000"/>
+          <rect x="70" y="75" width="5" height="5" fill="#000"/>
+          <rect x="80" y="70" width="5" height="5" fill="#000"/>
+          <rect x="90" y="75" width="5" height="5" fill="#000"/>
+          <rect x="40" y="85" width="5" height="5" fill="#000"/>
+          <rect x="55" y="85" width="5" height="5" fill="#000"/>
+          <rect x="70" y="85" width="5" height="5" fill="#000"/>
+          <rect x="85" y="85" width="5" height="5" fill="#000"/>
+        </svg>
+        <div style="font-size:9px;color:#666;font-family:monospace;margin-top:4px">Food Station By LaLa</div>
+      </div>`;
+      qrGenerated=true;
+    }catch(e){}
+  }
+}
+function copyQRLink(){
+  const link=document.getElementById('qr-link-txt').textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(link).then(()=>toast('লিংক কপি হয়েছে ✓','ok'));}
+  else{toast('ম্যানুয়ালি কপি করুন','err');}
+}
+function printQR(){
+  const w=window.open('','_blank','width=400,height=500');
+  if(w){
+    w.document.write(`<!DOCTYPE html><html><head><title>QR Code - Food Station By LaLa</title>
+    <style>body{font-family:sans-serif;text-align:center;padding:40px}h2{margin-bottom:8px}p{color:#666;font-size:13px;margin-bottom:20px}.qr{width:200px;height:200px;border:2px solid #000;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:12px}</style>
+    </head><body><h2>🐔 Food Station By LaLa</h2><p>এই QR কোড স্ক্যান করে অর্ডার দিন</p>
+    <div class="qr">[QR Code]</div>
+    <p style="margin-top:20px;font-size:11px">${document.getElementById('qr-link-txt').textContent}</p>
+    <script>window.onload=()=>window.print()<\/script></body></html>`);
+    w.document.close();
+  }
+}
+function renderOnlineOrders(){
+  const pending=S.onlineOrders.filter(o=>o.status==='pending');
+  document.getElementById('online-cnt').textContent=pending.length;
+  const el=document.getElementById('online-orders');
+  if(!pending.length){el.innerHTML='<div class="cart-empty" style="padding:14px">কোনো অনলাইন অর্ডার নেই</div>';return;}
+  el.innerHTML=pending.map(o=>`
+    <div class="porder">
+      <div class="porder-hd">
+        <span class="porder-id">অর্ডার #${o.id}</span>
+        <span class="porder-time">${fmtTime(o.time)}</span>
+      </div>
+      <div class="porder-items">${o.items.map(i=>i.name+' ×'+i.qty).join(', ')}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:11px;color:var(--text3)">📱 ${o.payMethod} · ${o.custName}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="porder-total">৳${o.total}</span>
+          <button class="porder-accept" onclick="acceptOrder('${o.id}')">✓ গ্রহণ</button>
+          <button class="porder-reject" onclick="rejectOrder('${o.id}')">✕</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+async function acceptOrder(id){
+  const o=S.onlineOrders.find(x=>x.id===id);
+  if(!o)return;
+  o.status='accepted';
+  S.sales.push({id:'s'+Date.now(),num:S.orderNum++,cust:o.custName,total:o.total,method:o.payMethod,staff:'অনলাইন',date:new Date().toISOString(),refunded:false,refundReason:'',online:true});
+  await save();renderOnlineOrders();updateHeader();toast('অর্ডার গ্রহণ করা হয়েছে ✓','ok');
+}
+async function rejectOrder(id){
+  const o=S.onlineOrders.find(x=>x.id===id);if(!o)return;
+  o.status='rejected';
+  await save();renderOnlineOrders();toast('অর্ডার বাতিল করা হয়েছে','err');
+}
+
+// ════════════════════════════════
+// OVERLAY
+// ════════════════════════════════
+function closeOv(e,id){if(!e||e.target===document.getElementById(id))document.getElementById(id).classList.add('hidden');}
+
+// ════════════════════════════════
+// TOAST
+// ════════════════════════════════
+let _tt;
+function toast(msg,type=''){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.className='toast '+(type||'');
+  clearTimeout(_tt);_tt=setTimeout(()=>el.classList.add('hide'),2800);
+}
+
+// ════════════════════════════════
+// INIT
+// ════════════════════════════════
+function renderAll(){renderItems();renderCart();updateHeader();}
+load();
+</script>
+</body>
+</html>
